@@ -1058,19 +1058,29 @@ def run_self_test() -> int:
         rpc_calls.clear()
         sent.clear()
         # Swipe-replying to message 77 (abcd1234 in dis-chem) with `/new /compaction this chat` infers project, creates conv, and sends native skill + chat chips.
-        handle_telegram_update(
-            {"message": {"chat": {"id": 55501}, "message_id": 101, "text": "/new /compaction this chat", "reply_to_message": {"message_id": 77, "text": "Dis Chem Smoke Eval"}}},
-            cfg,
-            loaded_after_comp,
-            plugin_dir,
-            app_dir,
-            now_ms=now_ms,
-            send_fn=fake_send,
-            telemetry_dir=t_dir,
-            live_hubs_fn=lambda _d: [],
-            config_dir=cfg_dir,
-            hub_rpc_fn=fake_rpc,
-        )
+        import cascade_actions as _ca
+
+        _prev_slash_cache = _ca._SLASH_CACHE.get("default")
+        _ca._SLASH_CACHE["default"] = (time.monotonic() + 60.0, fake_cmds)
+        try:
+            handle_telegram_update(
+                {"message": {"chat": {"id": 55501}, "message_id": 101, "text": "/new /compaction this chat", "reply_to_message": {"message_id": 77, "text": "Dis Chem Smoke Eval"}}},
+                cfg,
+                loaded_after_comp,
+                plugin_dir,
+                app_dir,
+                now_ms=now_ms,
+                send_fn=fake_send,
+                telemetry_dir=t_dir,
+                live_hubs_fn=lambda _d: [],
+                config_dir=cfg_dir,
+                hub_rpc_fn=fake_rpc,
+            )
+        finally:
+            if _prev_slash_cache is None:
+                _ca._SLASH_CACHE.pop("default", None)
+            else:
+                _ca._SLASH_CACHE["default"] = _prev_slash_cache
         create_new = [b for _, m, b in rpc_calls if m == "CreateConversation"]
         send_new = [b for _, m, b in rpc_calls if m == "SendUserCascadeMessage"]
         assert create_new and create_new[-1].get("projectId") == "p-dischem" and "prompt" not in create_new[-1]

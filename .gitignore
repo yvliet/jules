@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.tmp_*
+.pytest_cache/
+.ruff_cache/
+*.log
+telegram_config.json
+telegram_state.json
+jules_memory.json
+sleep_guard_status.json
+sleep_guard_state.json
+tg_uploads/
+tg_requests/
+tg_responses/
+*.diff

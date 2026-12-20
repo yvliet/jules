@@ -1,0 +1,7 @@
+{
+  "display_name": "Sleep Guard",
+  "description": "Prevents Windows sleep only when Antigravity agents or non-daemon compute tasks are active; allows normal sleep when idle or only running dev servers.",
+  "command": "python",
+  "args": ["sleep_guard.py"],
+  "restart_policy": "always"
+}

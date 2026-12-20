@@ -80,4 +80,4 @@ Measured on Windows 11, Python 3.13.3, 1 live `language_server.exe` hub, 117 `hu
 Footprint and offline self-test runtimes:
 - Imported sidecar RSS (`sleep_guard` + `telegram_bridge`): **35.5 MB** (peak **35.5 MB**)
 - Cold import (`sleep_guard`): **635.8 ms**
-- Offline suites (350 `assert` statements total, all PASS): `jules_worker.py` **1.55 s** (23 asserts), `sleep_guard.py` **1.43 s** (24 asserts), `telemetry_reader.py` **2.82 s** (77 asserts), `telegram_bridge.py self-test` **7.21 s** (226 asserts); **7.21 s** wall-clock parallel
+- Offline suites (405 `assert` statements total, all PASS): `jules_worker.py` **1.55 s** (23 asserts), `sleep_guard.py` **1.43 s** (24 asserts), `telemetry_reader.py` **2.82 s** (77 asserts), `telegram_bridge.py self-test` **7.21 s** (226 asserts), `tests/test_config_and_actions.py` **1.71 s** (55 asserts); **7.21 s** longest single suite

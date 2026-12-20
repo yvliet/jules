@@ -424,7 +424,7 @@ def _process_pending_notifications_locked(
                     )
                     buttons = [[
                         {"text": "✕ Cancel Prompt", "callback_data": f"qcancel:{req_id}"},
-                        {"text": "Open Antigravity Remote Control", "url": "https://antigravity.google.com"},
+                        {"text": "Open Remote Control", "url": "https://antigravity.google.com"},
                     ]]
                 req_record["telegramButtons"] = buttons
                 req_record["telegramText"] = msg_html
@@ -462,7 +462,7 @@ def _process_pending_notifications_locked(
                 mins=mins,
                 summary=summary,
             )
-            buttons = [[{"text": "Open Antigravity Remote Control", "url": "https://antigravity.google.com"}]]
+            buttons = [[{"text": "Open Remote Control", "url": "https://antigravity.google.com"}]]
             if send_fn(token, chat_id, msg_text, buttons=buttons, disable_notification=False):
                 tg_state["notifiedKeys"][key] = now
                 bucket_sent += 1
@@ -671,7 +671,7 @@ def _process_pending_notifications_locked(
                 if short_id:
                     cb_val = f"inspect:{short_id}:{out_key}" if out_key else f"inspect:{short_id}"
                     row_btns.append({"text": "Full Output", "callback_data": cb_val})
-                row_btns.append({"text": "Open Antigravity Remote Control", "url": "https://antigravity.google.com"})
+                row_btns.append({"text": "Open Remote Control", "url": "https://antigravity.google.com"})
                 btns_copy = [row_btns]
                 top_html = f"{headline}{wait_note}"
                 meta_copy = {
@@ -794,7 +794,7 @@ def _process_pending_notifications_locked(
             if short_id and (used_digest or len(raw_output) > digest_min_chars):
                 cb_val = f"inspect:{short_id}:{out_key}" if out_key else f"inspect:{short_id}"
                 row_btns.append({"text": "Full Output", "callback_data": cb_val})
-            row_btns.append({"text": "Open Antigravity Remote Control", "url": "https://antigravity.google.com"})
+            row_btns.append({"text": "Open Remote Control", "url": "https://antigravity.google.com"})
             buttons = [row_btns]
             silent = bool(is_night and silent_overnight)
             sent_ids: list[int] = []
@@ -1005,7 +1005,7 @@ def _process_pending_notifications_locked(
                     _record_alert(tg_state, "long_run", f"<b>{t_h}</b> running <code>{sum_h}</code> ({mins_nw}m)", now)
                     meta_kind = "long_run"
                 else:
-                    btns = [[{"text": "Open Antigravity Remote Control", "url": "https://antigravity.google.com"}]]
+                    btns = [[{"text": "Open Remote Control", "url": "https://antigravity.google.com"}]]
                     msg_h = (
                         _pick_variant(
                             "native_wait",

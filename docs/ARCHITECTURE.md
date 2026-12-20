@@ -43,7 +43,7 @@ If `telegram_state.json` has no active session yet, unaddressed messages fall ba
 Free-text intent (`"im going to bed"`, `"gn jules"`, `"bout to pass out, keep the eval running"`, negations, hypotheticals, or `"tell abcd1234 im going to bed"`) goes through `JulesWorker` (`jules_actions.py` executes the structured tag). When the quota brake (`<= alerts.llmBrakePct`, default `10%`) blocks LLM calls, Jules displays 1-tap inline buttons (`Stay Awake 4h`, `Allow Sleep`, `Bedtime`, `Mute 2h`, `Resume`) next to slash commands instead of guessing intent with brittle regexes.
 
 - **Auto-executed with 10-minute Undo**: `send`, `new`, `pin`, `unpin`, `rename`, `sleep_guard`, `mute`, `unmute`, `bedtime`, `set_pref`, `apply_preset`, `focus`, `remind`, `remember` (all logged to `/history`).
-- **Always Confirm/Dismiss**: `cancel`, `archive`, `unarchive`, `forget`, `reset_prefs`, `power.enabled=false`.
+- **Always Confirm/Dismiss**: `cancel`, `cancel_subagents`, `archive`, `unarchive`, `forget`, `reset_prefs`, `power.enabled=false`.
 
 ## Reliability and security
 

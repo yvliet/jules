@@ -18,8 +18,8 @@ Greetings (`"yo"`, `"hey"`), acknowledgments (`"thanks"`, `"ok"`, `"cool"`), and
 
 When Jules emits a `[[ACTION:...]]` tag:
 
-- **Auto-executed immediately**: Direct imperatives (`"yo jules, send..."`, `"just send it"`, `"reply saying..."`, `"forward this to..."`, `"can you make a new chat..."`, `"yes, rename it"`) run `send`, `new`, `pin`, `unpin`, `rename`, or `pin`/`unpin` batches right away and attach the receipt.
-- **1-tap Confirm/Dismiss buttons**: Questions (`"should I nudge abcd1234?"`) or destructive/bulk operations (`cancel`, `archive`, `unarchive`) attach inline buttons instead of acting unilaterally.
+- **Auto-executed immediately**: Direct imperatives (`"yo jules, send..."`, `"just send it"`, `"reply saying..."`, `"forward this to..."`, `"can you make a new chat..."`, `"yes, rename it"`) run `send`, `new`, `pin`, `unpin`, or `rename` right away with a receipt. Reversible control tweaks (`sleep_guard`, `mute`, `unmute`, `bedtime`, `set_pref`, `apply_preset`, `focus`, `remind`, `remember`) run immediately with a 10-minute **Undo** button logged to `/history`.
+- **1-tap Confirm/Dismiss buttons**: Questions (`"should I nudge abcd1234?"`) or destructive/permanent/bulk operations (`cancel`, `cancel_subagents`, `archive`, `unarchive`, `forget`, `reset_prefs`, `power.enabled=false`) attach inline buttons instead of acting unilaterally.
 
 ## Telegram commands
 

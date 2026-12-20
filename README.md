@@ -20,7 +20,9 @@
 You're vibecoding across sessions and don't want to keep looking back and forth at your laptop while you scroll or step away. Named after Google Jules (and borrowing the octopus mascot), this Jules runs locally on your machine with **zero runtime dependencies**: a two-way Telegram bridge, warm `agy` worker, telemetry reader, and Windows sleep-guard sidecar. You aren't forced into the rainbow octopus or `jules-ops` persona either, though Jules will be sad if you don't keep its natural form.
 
 <p align="center">
-  <img src="assets/demo-card.jpg" alt="Jules completion card in Telegram" width="340">
+  <img src="assets/demo-1-status.png" alt="Jules /status command in Telegram" width="31%">
+  <img src="assets/demo-2-chat.png" alt="Natural chat orchestration in Telegram" width="31%">
+  <img src="assets/demo-3-card.png" alt="Jules completion card in Telegram" width="31%">
 </p>
 
 ## Quick setup

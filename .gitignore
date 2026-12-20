@@ -13,3 +13,6 @@ tg_uploads/
 tg_requests/
 tg_responses/
 *.diff
+.screenplay/
+*.mp4
+*.storyboard.png
